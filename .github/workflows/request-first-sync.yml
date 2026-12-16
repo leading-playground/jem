@@ -1,0 +1,21 @@
+name: Request the first fork sync
+on:
+  push:
+    branches: ['preview/verified-fork-maintenance']
+    paths: ['.github/workflows/request-first-sync.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  sync:
+    if: github.repository == 'leading-playground/jem' && github.event.before == '57c33052bc3f13c623092a05887b5f228d32b0b7' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Request the existing upstream sync on the synced commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/leading-playground/jem/git/ref/heads/main --jq .object.sha)" = "7683d541a505c9b0be9dfb405143ece199b32078"
+          test "$(gh api repos/joomengine/playground/git/ref/heads/main --jq .object.sha)" = "d0fe76afccf17a57ed66f671ef182fe98d052777"
+          gh workflow run fork-sync.yml --repo leading-playground/jem --ref main
