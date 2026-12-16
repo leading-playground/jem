@@ -45,11 +45,11 @@
     ],
     "extensions": [
       {
-        "url": "https://github.com/jemproject/JEM-Project/releases/download/v5.0.1-stable/pkg_jem_v5.0.1.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/jem/348459fc4b1a0d669aeca6bbc9421cb7c38cac81/site/packages/21f47f9ef4545b294cff0d017f383c1ad428bc9e98a66209fc4d12c429decfff.zip",
         "sha256": "21f47f9ef4545b294cff0d017f383c1ad428bc9e98a66209fc4d12c429decfff"
       },
       {
-        "url": "https://raw.githubusercontent.com/leading-playground/jem/main/site/installer/giglab-1.1.0.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/jem/e219502fdbc3eb9f8c2d008811b253fbea4a2e93/site/installer/giglab-1.1.0.zip",
         "sha256": "f5868fd2da8449dd8c78999de8eec854f3bbb16c6c6cedf9a4ecd750fa3da46b"
       }
     ]
