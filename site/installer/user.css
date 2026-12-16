@@ -1,0 +1,48 @@
+/* Gig Lab · Cassiopeia with JEM's responsive event list */
+body.site { --cassiopeia-color-link: #5325b7; --cassiopeia-color-hover: #361480; background: #f7f5fc; color: #241735; }
+header.container-header {
+  display: flex; align-items: center; flex-wrap: wrap; overflow: hidden;
+  padding: 1.5rem max(1rem, 50% - 36rem); background: linear-gradient(115deg,#361076,#6623da);
+}
+header.container-header::before {
+  content: ""; position: absolute; left: calc(50% + 1.6rem); width: 19rem; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle,#23133a 2%,#ffb740 2.5% 20%,transparent 20.5%),
+              repeating-radial-gradient(circle,#211039 0 4px,#392357 5px 6px);
+}
+.container-header .grid-child { position: relative; width: auto; padding: 0; margin: 0; }
+.container-header .container-nav { margin-left: auto; }
+.container-header .brand-logo { font: 900 clamp(2rem,4.4vw,4rem)/1.15 system-ui; letter-spacing: -.06em; text-decoration: none; }
+.container-header .site-description { margin-top: .45rem; color: #ffdb95; font-weight: 600; }
+.container-header .mod-menu { display: flex; flex-direction: row; gap: .5rem; }
+.container-header .mod-menu > li.mod-menu__item { margin: 0; padding: 0; }
+.container-header .mod-menu > li::after { display: none; }
+.container-header .mod-menu > li > a { display: block; padding: .55rem 1rem; border-radius: 2rem; background: #30135b; font-weight: 700; }
+.container-header .mod-menu > li:is(.active,:hover) > a { color: #261143; background: #ffbc44; text-decoration: none; }
+.site-grid .container-component { max-width: 72rem; }
+#jem a { color: #5925b6; text-underline-offset: .18em; }
+#jem h1.componentheading { font: 800 clamp(1.5rem,3vw,2rem)/1.2 system-ui; letter-spacing: -.04em; margin: 0 0 1.25rem; }
+.view-eventslist .mod-breadcrumbs__wrapper, .view-eventslist #jem .jem-misc { display: none; }
+.view-eventslist #jem .eventlist { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap: 1.5rem; }
+.view-eventslist #jem .eventlist > li.jem-event {
+  display: block; overflow: hidden; margin: 0; padding: 0; background: white;
+  border: 1px solid #e2daf1; border-radius: .9rem; box-shadow: 0 6px 18px #2f075810;
+}
+.view-eventslist #jem .eventlist > li.jem-event:is(:hover,:focus-within) { border-color: #7542d2; box-shadow: 0 8px 20px #2f075820; }
+.view-eventslist #jem .jem-list-img { margin: 0; padding: 1.35rem; justify-content: center; width: 100%; background: #c8a8fe; }
+.view-eventslist #jem li:nth-child(3n+2) .jem-list-img { background: #ffc151; }
+.view-eventslist #jem li:nth-child(3n) .jem-list-img { background: #79dfcf; }
+.view-eventslist #jem .jem-list-img img { width: 12.5rem; height: auto; box-shadow: 0 7px 14px #250c4138; }
+.view-eventslist #jem .jem-event-details { padding: 1.3rem; }
+.view-eventslist #jem .jem-event-details h3 a { font: 850 1.55rem/1.2 system-ui; color: #27143e; letter-spacing: -.04em; text-decoration: none; }
+.view-eventslist #jem .jem-event-details h3 a:hover { text-decoration: underline; }
+.view-eventslist #jem .jem-list-row { display: grid; grid-template-columns: minmax(0,1fr); gap: .4rem; font-size: .94rem; font-weight: 600; }
+.view-eventslist #jem .jem-event-info { flex-wrap: wrap; }
+.view-eventslist #jem .jem-event-info i { width: 1rem; color: #6529c4; }
+.view-eventslist #jem .jem-event-intro { border-top: 1px solid #ebe6f5; margin-top: 1rem; padding-top: 1rem; color: #574e66; }
+.view-eventslist #jem .jem-event-intro p { margin: 0; }
+@media (max-width: 64rem) {
+  header.container-header::before { left: auto; right: -8rem; }
+  .container-header .container-nav { width: 100%; margin-top: 1rem; }
+  .container-header .navbar-brand { white-space: normal; }
+}
+@media (max-width: 38rem) { header.container-header::before { display: none; } }

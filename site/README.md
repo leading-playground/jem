@@ -8,6 +8,8 @@
 
 The [recipe](deploys/jem.json) installs JEM and a [small installer](installer/script.php) in a fresh, single-user CLI build. The installer renames the default category to Concerts, adds one venue and three events, and copies four photos from JEM’s sample archive. JEM also supplies the logo and favicon. Registration is off.
 
+The installer moves the main menu to Cassiopeia’s navigation bar, unpublishes the sidebar login module and copies [user.css](installer/user.css) into Cassiopeia’s CSS folder. Edit this file to change the poster layout or colours. Rebuild the installer after editing it.
+
 Shows start at 19:30 in Windhoek on Saturdays 12, 24 and 36 weeks after the first Saturday following the build. Rebuild periodically to keep all three shows in the future. Reset restores the original dates.
 
 To change the programme, edit the installer and run `bash site/installer/build.sh` with Info-ZIP on Linux. Copy the printed SHA-256 into the second extension in the recipe and commit the source, ZIP and recipe together. Keep the custom files in `site/` so you can sync the [Playground engine](https://github.com/joomengine/playground) separately.

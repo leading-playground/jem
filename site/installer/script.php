@@ -28,13 +28,13 @@ final class Files_GigLabInstallerScript
             [36, 'Afterglow Live', 'event-electronic-beats.webp', 'Live synths, looped vocals and a drummer bring the concert series to a close.'],
         ];
         $this->images(array_column($concerts, 2));
+        $this->presentation($db);
 
         $category = (object) [
             'id' => 2, 'catname' => 'Concerts', 'title' => 'Concerts', 'alias' => 'concerts', 'path' => 'concerts',
-            'description' => '<p>Three live performances at the Lantern Room.</p>', 'color' => '#326080',
+            'description' => '<p>Three live performances at the Lantern Room.</p>', 'color' => '#5824c4',
         ];
         $db->updateObject('#__jem_categories', $category, 'id');
-        $db->setQuery("UPDATE #__jem_config SET `value` = '1' WHERE keyname = 'showeventimage'")->execute();
 
         $common = ['published' => 1, 'access' => 1, 'language' => '*', 'created_by' => (int) $users[0], 'version' => 1];
         $venue = (object) ($common + [
@@ -63,6 +63,21 @@ final class Files_GigLabInstallerScript
             $db->insertObject('#__jem_cats_event_relations', $link);
         }
         return true;
+    }
+
+    private function presentation(DatabaseInterface $db): void
+    {
+        // Use Cassiopeia's native style hook and main navigation position.
+        $css = JPATH_ROOT . '/media/templates/site/cassiopeia/css/user.css';
+        if (file_exists($css) || !copy(__DIR__ . '/user.css', $css)) {
+            throw new RuntimeException('Gig Lab needs a fresh Cassiopeia template without an existing user.css.');
+        }
+        $db->setQuery("UPDATE #__modules SET position = 'menu' WHERE client_id = 0 AND module = 'mod_menu' AND position = 'sidebar-right'")->execute();
+        $db->setQuery("UPDATE #__modules SET published = 0 WHERE client_id = 0 AND module = 'mod_login' AND position = 'sidebar-right'")->execute();
+        foreach (['showeventimage' => '1', 'showcity' => '0', 'showcat' => '0', 'formatShortDate' => 'D j M Y', 'timename' => ''] as $name => $value) {
+            $setting = (object) ['keyname' => $name, 'value' => $value];
+            $db->updateObject('#__jem_config', $setting, 'keyname');
+        }
     }
 
     private function images(array $concerts): void

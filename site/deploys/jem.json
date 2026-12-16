@@ -12,8 +12,8 @@
     "template": {
       "element": "cassiopeia",
       "params": {
-        "siteTitle": "Gig Lab",
-        "siteDescription": "A fictional concert series in Windhoek"
+        "siteTitle": "The Lantern Room",
+        "siteDescription": "Live music in Windhoek  ·  Fictional venue"
       }
     },
     "menus": [
@@ -23,14 +23,24 @@
         "alias": "home",
         "component": "com_jem",
         "view": "eventslist",
-        "home": true
+        "home": true,
+        "params": {
+          "show_page_heading": 1,
+          "page_heading": "Upcoming concerts",
+          "pageclass_sfx": "jem-hidefilter",
+          "show_introtext_events": 1
+        }
       },
       {
         "key": "venues",
         "title": "Venues",
         "alias": "venues",
         "component": "com_jem",
-        "view": "venues"
+        "view": "venues",
+        "params": {
+          "show_page_heading": 1,
+          "page_heading": "Venues"
+        }
       }
     ],
     "extensions": [
@@ -39,8 +49,8 @@
         "sha256": "21f47f9ef4545b294cff0d017f383c1ad428bc9e98a66209fc4d12c429decfff"
       },
       {
-        "url": "https://raw.githubusercontent.com/leading-playground/jem/main/site/installer/giglab-1.0.0.zip",
-        "sha256": "b68b198d1a78787a38bb262539ccfff78a933a907fbddf6b6e5285f3d8b2ba7c"
+        "url": "https://raw.githubusercontent.com/leading-playground/jem/main/site/installer/giglab-1.1.0.zip",
+        "sha256": "f5868fd2da8449dd8c78999de8eec854f3bbb16c6c6cedf9a4ecd750fa3da46b"
       }
     ]
   }
