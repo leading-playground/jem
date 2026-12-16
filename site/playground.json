@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "brand": {
+    "name": "Gig Lab",
+    "title": "Gig Lab (JEM demo)",
+    "productLabel": "GIG LAB",
+    "footer": {
+      "company": "Gig Lab",
+      "credit": "Independent JEM demo",
+      "url": "https://github.com/leading-playground/jem/tree/main/site#readme"
+    },
+    "description": "Plan a concert series in Joomla with JEM, the Joomla Event Manager.",
+    "logo": "assets/jemlogo.svg",
+    "favicon": "assets/jem.webp",
+    "colors": {
+      "dark": {
+        "header-start": "#10233B",
+        "header-end": "#253D56",
+        "focus": "#FFD18A"
+      },
+      "light": {
+        "header-start": "#E8F0F8",
+        "header-end": "#FFF4E0",
+        "focus": "#244C76"
+      }
+    }
+  },
+  "features": {
+    "launchMedia": false,
+    "deployments": false,
+    "editor": false,
+    "database": false,
+    "settings": false,
+    "repositoryLinks": false,
+    "guides": false,
+    "backups": false,
+    "upload": false,
+    "download": false,
+    "credentials": false,
+    "share": false,
+    "mail": false,
+    "phpVersion": false,
+    "joomlaVersion": false,
+    "phpSettings": false
+  },
+  "defaults": {
+    "phpVersion": "8.4",
+    "immediate": true,
+    "toolbarReset": true
+  }
+}

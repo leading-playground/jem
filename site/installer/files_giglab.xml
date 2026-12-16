@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="file" method="upgrade">
+  <name>Gig Lab concerts</name>
+  <version>1.0.0</version>
+  <license>GNU General Public License version 2 or later</license>
+  <description>Set up a concert series and venue in a fresh JEM 5.0.1 Playground build.</description>
+  <scriptfile>script.php</scriptfile>
+  <fileset/>
+</extension>

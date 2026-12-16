@@ -1,0 +1,30 @@
+# Gig Lab · JEM on Joomla 6
+
+[Open Gig Lab](https://jem.leading.name/) to try [JEM 5.0.1](https://github.com/jemproject/JEM-Project/releases/tag/v5.0.1-stable) in your browser. This is an independent demonstration. The venue and concerts are fictional.
+
+1. In the JEM dashboard, choose **Events** and edit **Sunset Sessions**. Change the start time and save.
+2. Choose **Site** to check the updated concert list. Open **Venues** and select **The Lantern Room** to see the programme for that venue.
+3. Choose **Admin** to keep editing. **Reset** discards your local changes and restores the published snapshot.
+
+The [recipe](deploys/jem.json) installs JEM and a [small installer](installer/script.php) in a fresh, single-user CLI build. The installer renames the default category to Concerts, adds one venue and three events, and copies four photos from JEM’s sample archive. JEM also supplies the logo and favicon. Registration is off.
+
+Shows start at 19:30 in Windhoek on Saturdays 12, 24 and 36 weeks after the first Saturday following the build. Rebuild periodically to keep all three shows in the future. Reset restores the original dates.
+
+To change the programme, edit the installer and run `bash site/installer/build.sh` with Info-ZIP on Linux. Copy the printed SHA-256 into the second extension in the recipe and commit the source, ZIP and recipe together. Keep the custom files in `site/` so you can sync the [Playground engine](https://github.com/joomengine/playground) separately.
+
+## Local preview
+
+![Administrator on a fresh launch](screenshots/admin.png)
+
+![Public home page after selecting Site](screenshots/site.png)
+
+## Publish this fork
+
+1. Keep the changes on `main` inside `site/`. Leave the root README and upstream workflows unchanged.
+2. Set **Settings → Pages → Source** to **GitHub Actions**. Set the custom domain and wait for **Enforce HTTPS**. Keep Actions disabled until the domain is ready.
+3. Use the organisation variable `PLAYGROUND_FORK_PAGES=true`. Check that the [published engine](https://playground.joomengine.org/src/site-features.mjs) includes the `immediate` and `toolbarReset` settings from [Playground #36](https://github.com/joomengine/playground/pull/36).
+4. Enable **Publish fork playground**. Choose **Run workflow** on `main` for the first deployment. Open the URL under **Settings → Pages** after both jobs pass.
+
+The four-hour check picks up a newly published Playground engine. The demo's installer versions stay pinned. To update an extension, verify the latest stable Joomla 6 package, replace the URL and SHA-256 together, and test the administrator and public pages with the compatibility plugin off. Existing local data stays in the browser until you confirm a reset.
+
+[How to customise the site folder](https://github.com/joomengine/playground/blob/main/docs/fork-playground.md)

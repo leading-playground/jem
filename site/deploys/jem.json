@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "jem",
+  "title": "JEM",
+  "joomla": [
+    "6"
+  ],
+  "prebuild": true,
+  "configuration": {
+    "siteName": "Gig Lab",
+    "initialPath": "/administrator/index.php?option=com_jem&view=main",
+    "template": {
+      "element": "cassiopeia",
+      "params": {
+        "siteTitle": "Gig Lab",
+        "siteDescription": "A fictional concert series in Windhoek"
+      }
+    },
+    "menus": [
+      {
+        "key": "concerts",
+        "title": "Concerts",
+        "alias": "home",
+        "component": "com_jem",
+        "view": "eventslist",
+        "home": true
+      },
+      {
+        "key": "venues",
+        "title": "Venues",
+        "alias": "venues",
+        "component": "com_jem",
+        "view": "venues"
+      }
+    ],
+    "extensions": [
+      {
+        "url": "https://github.com/jemproject/JEM-Project/releases/download/v5.0.1-stable/pkg_jem_v5.0.1.zip",
+        "sha256": "21f47f9ef4545b294cff0d017f383c1ad428bc9e98a66209fc4d12c429decfff"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/leading-playground/jem/main/site/installer/giglab-1.0.0.zip",
+        "sha256": "b68b198d1a78787a38bb262539ccfff78a933a907fbddf6b6e5285f3d8b2ba7c"
+      }
+    ]
+  }
+}
