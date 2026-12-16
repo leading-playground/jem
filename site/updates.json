@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sync": true,
+  "extensions": [
+    {
+      "deploy": "jem",
+      "index": 0,
+      "source": {
+        "type": "github",
+        "repository": "jemproject/JEM-Project",
+        "asset": "pkg_jem_v*.zip",
+        "version": "5.0.1"
+      }
+    }
+  ]
+}
