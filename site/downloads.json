@@ -1,0 +1,12 @@
+{
+  "placement": "both",
+  "extensions": [
+    {
+      "deploy": "jem",
+      "index": 0,
+      "name": "JEM",
+      "url": "https://github.com/jemproject/JEM-Project/releases/download/v5.0.1-stable/pkg_jem_v5.0.1.zip",
+      "sha256": "21f47f9ef4545b294cff0d017f383c1ad428bc9e98a66209fc4d12c429decfff"
+    }
+  ]
+}
